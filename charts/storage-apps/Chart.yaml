@@ -2,7 +2,7 @@ apiVersion: v2
 name: storage-apps
 description: Argo CD app-of-apps config for storage applications
 type: application
-version: 0.28.0
+version: 0.29.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/storage-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -15,20 +15,20 @@ dependencies:
     version: 0.9.1
     repository: https://charts.adfinis.com
 annotations:
-  artifacthub.io/containsSecurityUpdates: "false"
+  artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/changes: |
     - kind: changed
       description: |
-        Updated Ceph CSI RBD and CephFS charts from 3.18.0 to 3.18.2, including:
-          - Deprecated Helm deployments ahead of their planned removal in 3.19; migrate to Ceph CSI Operator
-          - Returned success on unpublish when the backend image or volume is missing
-          - Reported missing journal objects during DeleteVolume retries
-          - Granted provisioners snapshot cleanup permissions
-          - Installed logrotate in the runtime image
+        Updated CSI Driver SMB chart from 1.20.3 to 1.20.4, including:
+          - Fixed CVE-2026-24051, CVE-2026-56854, and CVE-2026-84304
+          - Fixed CVE-2026-56855, CVE-2026-81870, and CVE-2026-78659
+          - Updated Go to 1.26.10 to fix CVE-2026-111943
+          - Fixed GHSA-hrxh-6v49-42gf
+          - Fixed Windows mount timeout goroutine leaks and stale SMB mappings
+          - Added automatic Kerberos credential cache configuration
+          - Updated csi-resizer to v2.2.1
       links:
-        - name: "Ceph CSI v3.18.2 release notes"
-          url: https://github.com/ceph/ceph-csi/releases/tag/v3.18.2
-        - name: "Ceph CSI changes from v3.18.0 to v3.18.2"
-          url: https://github.com/ceph/ceph-csi/compare/v3.18.0...v3.18.2
-        - name: "Ceph CSI Operator migration guide"
-          url: https://github.com/ceph/ceph-csi-operator/blob/main/docs/migration.md
+        - name: "CSI Driver SMB v1.20.4 release notes"
+          url: https://github.com/kubernetes-csi/csi-driver-smb/releases/tag/v1.20.4
+        - name: "Changes from v1.20.3 to v1.20.4"
+          url: https://github.com/kubernetes-csi/csi-driver-smb/compare/v1.20.3...v1.20.4
