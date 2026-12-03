@@ -37379,6 +37379,43 @@ entries:
       artifacthub.io/changes: |
         - kind: changed
           description: |
+            Updated opentelemetry-collector chart from 0.174.0 to 0.184.1, including:
+              - Collector application update from 0.161.0 to 0.166.0
+              - Kubernetes attributes preset now emits container.image.tags as a list instead of container.image.tag
+              - Automatically rewrite hostmetrics and kubeletstats receivers to host_metrics and kubelet_stats
+              - Configure internal telemetry resource attributes through telemetry.resourceAttributes
+              - Legacy telemetry resource maps remain supported but are deprecated
+          links:
+            - name: "OpenTelemetry Collector chart upgrade guide"
+              url: https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-collector/UPGRADING.md
+            - name: "OpenTelemetry Collector Contrib v0.166.0"
+              url: https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.166.0
+            - name: "Chart changes from 0.174.0 to 0.184.1"
+              url: https://github.com/open-telemetry/opentelemetry-helm-charts/compare/opentelemetry-collector-0.174.0...opentelemetry-collector-0.184.1
+    apiVersion: v2
+    created: "2026-12-03T14:21:02.919306441Z"
+    dependencies:
+    - name: argoconfig
+      repository: https://charts.adfinis.com
+      version: 0.9.1
+    description: Argo CD app-of-apps config for tracing applications
+    digest: 6fb9f99658d221e8080eddc4ddf3d74b2c7aabd28ffdef3599b08014b92c44ad
+    home: https://github.com/adfinis/helm-charts/tree/main/charts/tracing-apps
+    maintainers:
+    - email: support@adfinis.com
+      name: adfinis
+      url: https://adfinis.com
+    name: tracing-apps
+    sources:
+    - https://github.com/adfinis/helm-charts
+    type: application
+    urls:
+    - https://github.com/adfinis/helm-charts/releases/download/tracing-apps-1.7.0/tracing-apps-1.7.0.tgz
+    version: 1.7.0
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
+          description: |
             Updated opentelemetry-collector chart from 0.172.0 to 0.174.0, including:
               - Collector application update from 0.159.0 to 0.161.0
               - Removed deprecated Kafka client and exporter authentication options
@@ -39689,4 +39726,4 @@ entries:
     urls:
     - https://github.com/adfinis-sygroup/helm-charts/releases/download/vault-monitoring-0.1.0/vault-monitoring-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-19T14:59:33.15158904Z"
+generated: "2026-12-03T14:21:02.92276226Z"
