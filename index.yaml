@@ -3369,6 +3369,33 @@ entries:
   barman:
   - annotations:
       artifacthub.io/changes: |
+        - kind: fixed
+          description: "fix PrometheusRule rendering when prometheus.rules.spec is empty, default rule selector/additionalLabels to maps"
+    apiVersion: v2
+    appVersion: v2.19
+    created: "2026-12-03T16:01:17.702981764Z"
+    description: Chart for Barman PostgreSQL Backup and Recovery Manager
+    digest: b32fd6d7c4696945f2ac4d22f2c1a34ccd433a8767ebbd576e2f4186dd2dbb31
+    home: http://www.pgbarman.org/
+    keywords:
+    - barman
+    - postgresql
+    - postgres
+    maintainers:
+    - email: support@adfinis.com
+      name: adfinis
+      url: https://adfinis.com
+    name: barman
+    sources:
+    - https://github.com/2ndquadrant-it/barman
+    - https://github.com/ubc/barman-docker
+    - https://github.com/adfinis/helm-charts/tree/main/charts/barman
+    type: application
+    urls:
+    - https://github.com/adfinis/helm-charts/releases/download/barman-0.10.1/barman-0.10.1.tgz
+    version: 0.10.1
+  - annotations:
+      artifacthub.io/changes: |
         - kind: added
           description: "added init containers for barman deployment"
           links:
@@ -39726,4 +39753,4 @@ entries:
     urls:
     - https://github.com/adfinis-sygroup/helm-charts/releases/download/vault-monitoring-0.1.0/vault-monitoring-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-03T14:21:02.92276226Z"
+generated: "2026-12-03T16:01:17.705559566Z"
