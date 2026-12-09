@@ -1,6 +1,6 @@
 # hedgedoc
 
-![Version: 0.6.2](https://img.shields.io/badge/Version-0.6.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.12.2](https://img.shields.io/badge/AppVersion-1.12.2-informational?style=flat-square)
+![Version: 0.7.0](https://img.shields.io/badge/Version-0.7.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.12.3](https://img.shields.io/badge/AppVersion-1.12.3-informational?style=flat-square)
 
 Chart for HedgeDoc, a fork of CodiMD
 
@@ -26,6 +26,7 @@ This chart is maintained by [Adfinis](https://adfinis.com/?pk_campaign=github&pk
 | existingSecret | string | `nil` | from-literal=CMD_SESSION_SECRET=verysecure |
 | externalDatabase | object | `{"database":"hedgedoc","host":"localhost","password":"changeme","port":5432,"type":"postgresql","username":"setme"}` | Configure your external database here This is automatically used when postgresql.enabled is false. |
 | externalDatabase.type | string | `"postgresql"` | Set the database type (postgresql|mysql) |
+| extraObjects | list | `[]` | Extra Kubernetes objects to deploy with the release (templated) |
 | extraSecretMounts | object | `{}` | Extra Secrets configuration Add additional secrets here; they will be mounted under `/var/secrets/<secret name>` You need this for SAML certificates, etc. |
 | fullnameOverride | string | `""` |  |
 | hedgedoc | object | `{"env":{"CMD_DOMAIN":"localhost","CMD_FORBIDDEN_NOTE_IDS":"robots.txt, favicon.ico, api, build, css, docs, fonts, js, uploads, vendor, views","CMD_HOST":"0.0.0.0","CMD_IMAGE_UPLOAD_TYPE":"filesystem","CMD_PROTOCOL_USESSL":"false","CMD_TOOBUSY_LAG":70,"CMD_URL_ADDPORT":"false","CMD_URL_PATH":"","DEBUG":"false","NODE_ENV":"production"},"persistentStorage":{"accessModes":["ReadWriteOnce"],"enabled":true,"size":"10G","storageClass":"","volumeMode":"Filesystem"},"port":3000}` | Main configuration for hedgedoc |
@@ -33,6 +34,7 @@ This chart is maintained by [Adfinis](https://adfinis.com/?pk_campaign=github&pk
 | hedgedoc.env.NODE_ENV | string | `"production"` | Node.js env |
 | hedgedoc.persistentStorage | object | `{"accessModes":["ReadWriteOnce"],"enabled":true,"size":"10G","storageClass":"","volumeMode":"Filesystem"}` | Persistent Storage Enable this if you don't want to loose media |
 | hedgedoc.port | int | `3000` | Port for the pod |
+| httproute | object | `{"routes":{"main":{"additionalRules":[],"annotations":{},"enabled":false,"hostnames":[],"labels":{},"parentRefs":[]},"redirect":{"annotations":{},"enabled":false,"hostnames":[],"httpsRedirect":true,"labels":{},"parentRefs":[],"statusCode":308}}}` | Gateway API HTTPRoutes |
 | image.pullPolicy | string | `"IfNotPresent"` | Override the pullPolicy |
 | image.repository | string | `"quay.io/hedgedoc/hedgedoc"` | Override the repository |
 | image.tag | string | `""` | Override the imaae tag |
