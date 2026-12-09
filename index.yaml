@@ -6062,6 +6062,41 @@ entries:
   hedgedoc:
   - annotations:
       artifacthub.io/changes: |
+        - kind: added
+          description: Gateway API HTTPRoute support and extraObjects
+        - kind: changed
+          description: Bumped hedgedoc to 1.12.3
+          links:
+            - name: GitHub Release
+              url: https://github.com/hedgedoc/hedgedoc/releases/tag/1.12.3
+      artifacthub.io/images: |
+        - name: hedgedoc
+          image: quay.io/hedgedoc/hedgedoc:1.12.3
+    apiVersion: v2
+    appVersion: 1.12.3
+    created: "2026-12-09T16:25:30.419865829Z"
+    dependencies:
+    - alias: postgresql
+      condition: postgresql.enabled
+      name: postgres
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: ~0.19.5
+    description: Chart for HedgeDoc, a fork of CodiMD
+    digest: 02cd82b045429d94bdb9df50e87952fed01292cd2768896c7a8b8043f194b4cb
+    icon: https://raw.githubusercontent.com/hedgedoc/hedgedoc-logo/main/LOGOTYPE/PNG/HedgeDoc-Logo%201.png
+    maintainers:
+    - email: support@adfinis.com
+      name: adfinis
+      url: https://adfinis.com
+    name: hedgedoc
+    sources:
+    - https://github.com/hedgedoc/hedgedoc
+    type: application
+    urls:
+    - https://github.com/adfinis/helm-charts/releases/download/hedgedoc-0.7.0/hedgedoc-0.7.0.tgz
+    version: 0.7.0
+  - annotations:
+      artifacthub.io/changes: |
         - kind: changed
           description: Bumped hedgedoc to 1.12.2
           links:
@@ -39753,4 +39788,4 @@ entries:
     urls:
     - https://github.com/adfinis-sygroup/helm-charts/releases/download/vault-monitoring-0.1.0/vault-monitoring-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-03T16:01:17.705559566Z"
+generated: "2026-12-09T16:25:30.42123838Z"
