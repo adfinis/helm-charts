@@ -11,7 +11,8 @@ set -x
 
 gh_pages_worktree=$(mktemp -d)
 
-git worktree add "$gh_pages_worktree" gh-pages || true
+git fetch origin gh-pages
+git worktree add "$gh_pages_worktree" gh-pages
 
 HELMCHARTS_GOMPLATE_OUTPUT="$gh_pages_worktree/index.md" \
 HELMCHARTS_GOMPLATE_NAME=indexpage \
