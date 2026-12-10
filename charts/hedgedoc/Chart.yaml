@@ -3,7 +3,7 @@ apiVersion: v2
 name: hedgedoc
 description: Chart for HedgeDoc, a fork of CodiMD
 type: application
-version: 0.7.0
+version: 0.7.1
 appVersion: "1.12.3"
 icon: https://raw.githubusercontent.com/hedgedoc/hedgedoc-logo/main/LOGOTYPE/PNG/HedgeDoc-Logo%201.png
 sources:
@@ -23,10 +23,5 @@ annotations:
     - name: hedgedoc
       image: quay.io/hedgedoc/hedgedoc:1.12.3
   artifacthub.io/changes: |
-    - kind: added
-      description: Gateway API HTTPRoute support and extraObjects
-    - kind: changed
-      description: Bumped hedgedoc to 1.12.3
-      links:
-        - name: GitHub Release
-          url: https://github.com/hedgedoc/hedgedoc/releases/tag/1.12.3
+    - kind: fixed
+      description: Use livenessProbe.periodSeconds instead of timeoutSeconds for the liveness probe period
