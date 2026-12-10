@@ -6062,6 +6062,36 @@ entries:
   hedgedoc:
   - annotations:
       artifacthub.io/changes: |
+        - kind: fixed
+          description: Use livenessProbe.periodSeconds instead of timeoutSeconds for the liveness probe period
+      artifacthub.io/images: |
+        - name: hedgedoc
+          image: quay.io/hedgedoc/hedgedoc:1.12.3
+    apiVersion: v2
+    appVersion: 1.12.3
+    created: "2026-12-10T15:06:38.627112378Z"
+    dependencies:
+    - alias: postgresql
+      condition: postgresql.enabled
+      name: postgres
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: ~0.19.5
+    description: Chart for HedgeDoc, a fork of CodiMD
+    digest: 9e856dc597046932a5b4ea2cd70cd6f49b0f3b8809199f7a44651b08c41acc38
+    icon: https://raw.githubusercontent.com/hedgedoc/hedgedoc-logo/main/LOGOTYPE/PNG/HedgeDoc-Logo%201.png
+    maintainers:
+    - email: support@adfinis.com
+      name: adfinis
+      url: https://adfinis.com
+    name: hedgedoc
+    sources:
+    - https://github.com/hedgedoc/hedgedoc
+    type: application
+    urls:
+    - https://github.com/adfinis/helm-charts/releases/download/hedgedoc-0.7.1/hedgedoc-0.7.1.tgz
+    version: 0.7.1
+  - annotations:
+      artifacthub.io/changes: |
         - kind: added
           description: Gateway API HTTPRoute support and extraObjects
         - kind: changed
@@ -39788,4 +39818,4 @@ entries:
     urls:
     - https://github.com/adfinis-sygroup/helm-charts/releases/download/vault-monitoring-0.1.0/vault-monitoring-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-09T16:25:30.42123838Z"
+generated: "2026-12-10T15:06:38.628735888Z"
