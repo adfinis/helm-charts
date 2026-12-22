@@ -2,7 +2,7 @@ apiVersion: v2
 name: security-apps
 description: Argo CD app-of-apps config for security applications
 type: application
-version: 0.151.0
+version: 0.152.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/security-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -19,11 +19,10 @@ annotations:
   artifacthub.io/changes: |
     - kind: security
       description: |
-        Updated Kyverno and Kyverno Policies charts from 3.9.1 to 3.10.0, including:
-          - Updated Kyverno to v1.20.0
-          - Removed policyType. Built-in Pod Security Standards policies now render as ValidatingPolicy resources only
-          - Enabled ValidatingAdmissionPolicy generation and reporting by default
-          - Included fixes for CVE-2026-50163, CVE-2026-56853, CVE-2026-46600, CVE-2026-97031, CVE-2026-78663, CVE-2026-78669 and CVE-2026-111943
+        Updated OpenBao chart from 0.30.0 to 0.30.8, including:
+          - Updated OpenBao to v2.7.3
+          - New auth mounts now use case-sensitive entity and group aliases (GHSA-fgmw-h9wp-wc7g)
+          - Fixed client certificate handling and request restrictions during standby forwarding (GHSA-h8fh-pmch-cjww)
       links:
-        - name: "Kyverno and Kyverno Policies release notes"
-          url: https://github.com/kyverno/kyverno/releases/tag/v1.20.0
+        - name: "OpenBao release notes"
+          url: https://github.com/openbao/openbao/releases/tag/v2.7.3
