@@ -2,7 +2,7 @@ apiVersion: v2
 name: misc-apps
 description: Argo CD app-of-apps config for miscellaneous small tools
 type: application
-version: 0.86.0
+version: 0.87.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/misc-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -19,8 +19,9 @@ annotations:
   artifacthub.io/changes: |
     - kind: changed
       description: |
-        Updated ChartMuseum chart from 3.10.4 to 3.10.5, including:
-          - Updated the default ChartMuseum image from v0.16.3 to v0.16.6
+        Updated Argo CD Apps chart from 2.0.6 to 2.0.10, including:
+          - Added destinationServiceAccounts support for AppProjects
+          - Added revisionHistoryLimit and finalizers support for ApplicationSet templates
       links:
-        - name: "ChartMuseum release notes"
-          url: https://github.com/chartmuseum/charts/releases/tag/chartmuseum-3.10.5
+        - name: "Argo CD Apps release notes"
+          url: https://github.com/argoproj/argo-helm/releases/tag/argocd-apps-2.0.10
