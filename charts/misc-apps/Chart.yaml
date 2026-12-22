@@ -2,7 +2,7 @@ apiVersion: v2
 name: misc-apps
 description: Argo CD app-of-apps config for miscellaneous small tools
 type: application
-version: 0.89.0
+version: 0.90.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/misc-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -15,15 +15,13 @@ dependencies:
     version: 0.9.1
     repository: https://charts.adfinis.com
 annotations:
-  artifacthub.io/containsSecurityUpdates: "true"
+  artifacthub.io/containsSecurityUpdates: "false"
   artifacthub.io/changes: |
-    - kind: security
+    - kind: changed
       description: |
-        Updated Reloader chart from 2.2.18 to 2.2.21, including:
-          - Updated Reloader from v1.4.22 to v1.4.25
-          - Updated Go to 1.26.10 to distrust compromised eMudhra intermediates (CVE-2026-111943)
-          - Isolated profiling handlers from the metrics port
-          - Prevented reloadOnCreate from triggering on initial discovery in scoped mode
+        Updated OpenCost chart from 2.5.32 to 2.5.35, including:
+          - Updated OpenCost to 1.121.5
+          - Mounted ConfigMap and Secret volumes read-only
       links:
-        - name: "Reloader changes"
-          url: https://github.com/stakater/Reloader/compare/chart-v2.2.18...chart-v2.2.21
+        - name: "OpenCost release notes"
+          url: https://github.com/opencost/opencost-helm-chart/releases/tag/opencost-2.5.35
