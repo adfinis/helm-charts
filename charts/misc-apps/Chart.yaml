@@ -2,7 +2,7 @@ apiVersion: v2
 name: misc-apps
 description: Argo CD app-of-apps config for miscellaneous small tools
 type: application
-version: 0.85.0
+version: 0.86.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/misc-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -19,10 +19,8 @@ annotations:
   artifacthub.io/changes: |
     - kind: changed
       description: |
-        Updated MetalLB chart from 0.16.1 to 0.16.2, including:
-          - Updated MetalLB to v0.16.2
-          - Added preferred node selectors for L2 advertisements and AS-path prepending for BGP
-          - The chart now rejects FRR-K8s configurations with the speaker disabled
+        Updated ChartMuseum chart from 3.10.4 to 3.10.5, including:
+          - Updated the default ChartMuseum image from v0.16.3 to v0.16.6
       links:
-        - name: "MetalLB release notes"
-          url: https://github.com/metallb/metallb/releases/tag/v0.16.2
+        - name: "ChartMuseum release notes"
+          url: https://github.com/chartmuseum/charts/releases/tag/chartmuseum-3.10.5
