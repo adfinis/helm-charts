@@ -2,7 +2,7 @@ apiVersion: v2
 name: security-apps
 description: Argo CD app-of-apps config for security applications
 type: application
-version: 0.148.0
+version: 0.149.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/security-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -15,13 +15,14 @@ dependencies:
     version: 0.9.1
     repository: https://charts.adfinis.com
 annotations:
-  artifacthub.io/containsSecurityUpdates: "true"
+  artifacthub.io/containsSecurityUpdates: "false"
   artifacthub.io/changes: |
-    - kind: security
+    - kind: changed
       description: |
-        Updated NeuVector Core and Monitor charts from 2.11.2 to 2.12.0, including:
-          - Updated Core to 5.7.0 and Monitor to 1.0.22
-          - Included security updates for gRPC, golang.org/x/net and golang.org/x/crypto
+        Updated StackRox Central and Secured Cluster charts from 400.11.4 to 500.0.0, including:
+          - Updated StackRox to 5.0.0
+          - Removed the legacy scanner. Use Scanner V4 and remove legacy scanner values
+          - Enabled virtual machine scanning by default
       links:
-        - name: "NeuVector Core and Monitor release notes"
-          url: https://github.com/neuvector/neuvector/releases/tag/v5.7.0
+        - name: "StackRox Central and Secured Cluster release notes"
+          url: https://github.com/stackrox/stackrox/releases/tag/5.0.0

@@ -24,10 +24,6 @@ stackroxCentralServices:
         password:
           value: ~
           generate: false
-    scanner:
-      dbPassword:
-        value: ~
-        generate: false
 
 stackroxSecuredClusterServices:
   enabled: true
