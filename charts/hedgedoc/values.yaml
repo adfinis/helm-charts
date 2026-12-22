@@ -90,6 +90,33 @@ ingress:
   #    hosts:
   #      - chart-example.local
 
+# -- Gateway API HTTPRoutes
+httproute:
+  routes:
+    main:
+      enabled: false
+      labels: {}
+      annotations: {}
+      parentRefs: []
+      #  - group: gateway.networking.k8s.io
+      #    kind: Gateway
+      #    name: my-gateway
+      #    namespace: gateway-namespace
+      #    sectionName: https
+      hostnames: []
+      #  - chart-example.local
+      # rules placed before the default `/` rule
+      additionalRules: []
+    redirect:
+      enabled: false
+      httpsRedirect: true
+      statusCode: 308
+      labels: {}
+      annotations: {}
+      # same as main, usually with sectionName: http
+      parentRefs: []
+      hostnames: []
+
 # -- Service configuration
 service:
   port: 3000
@@ -323,3 +350,6 @@ prometheus:
     metricRelabelings: []
     # -- RelabelConfigs to apply to samples before scraping
     relabelings: []
+
+# -- Extra Kubernetes objects to deploy with the release (templated)
+extraObjects: []
