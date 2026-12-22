@@ -2,7 +2,7 @@ apiVersion: v2
 name: misc-apps
 description: Argo CD app-of-apps config for miscellaneous small tools
 type: application
-version: 0.87.0
+version: 0.88.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/misc-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -19,9 +19,10 @@ annotations:
   artifacthub.io/changes: |
     - kind: changed
       description: |
-        Updated Argo CD Apps chart from 2.0.6 to 2.0.10, including:
-          - Added destinationServiceAccounts support for AppProjects
-          - Added revisionHistoryLimit and finalizers support for ApplicationSet templates
+        Updated KEDA chart from 2.21.0 to 2.21.1, including:
+          - Updated KEDA to 2.21.1
+          - Limited HPA management to autoscalers owned by the ScaledObject
+          - Skipped unchanged streamed metric specifications
       links:
-        - name: "Argo CD Apps release notes"
-          url: https://github.com/argoproj/argo-helm/releases/tag/argocd-apps-2.0.10
+        - name: "KEDA release notes"
+          url: https://github.com/kedacore/keda/releases/tag/v2.21.1
