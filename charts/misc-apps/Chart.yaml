@@ -2,7 +2,7 @@ apiVersion: v2
 name: misc-apps
 description: Argo CD app-of-apps config for miscellaneous small tools
 type: application
-version: 0.90.0
+version: 0.91.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/misc-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -15,13 +15,13 @@ dependencies:
     version: 0.9.1
     repository: https://charts.adfinis.com
 annotations:
-  artifacthub.io/containsSecurityUpdates: "false"
+  artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/changes: |
-    - kind: changed
+    - kind: security
       description: |
-        Updated OpenCost chart from 2.5.32 to 2.5.35, including:
-          - Updated OpenCost to 1.121.5
-          - Mounted ConfigMap and Secret volumes read-only
+        Updated Goldilocks chart from 11.2.0 to 11.3.2, including:
+          - Updated Goldilocks from v4.16.2 to v4.16.3
+          - Fixed CVE-2026-111943 involving compromised eMudhra intermediates
       links:
-        - name: "OpenCost release notes"
-          url: https://github.com/opencost/opencost-helm-chart/releases/tag/opencost-2.5.35
+        - name: "Goldilocks release notes"
+          url: https://github.com/FairwindsOps/goldilocks/releases/tag/v4.16.3
