@@ -2,7 +2,7 @@ apiVersion: v2
 name: security-apps
 description: Argo CD app-of-apps config for security applications
 type: application
-version: 0.146.0
+version: 0.147.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/security-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -15,13 +15,14 @@ dependencies:
     version: 0.9.1
     repository: https://charts.adfinis.com
 annotations:
-  artifacthub.io/containsSecurityUpdates: "true"
+  artifacthub.io/containsSecurityUpdates: "false"
   artifacthub.io/changes: |
-    - kind: security
+    - kind: changed
       description: |
-        Updated Vault chart from 0.34.1 to 0.35.0, including:
-          - Updated Vault to v2.2.2 and vault-k8s and vault-csi-provider to v1.8.0
-          - Explicit deny rules now match request paths case-insensitively
+        Updated Secrets Store CSI Driver chart from 1.6.1 to 1.6.2, including:
+          - Recovered deleted synced Secrets from cache events
+          - Treated empty existing mounts as stale
+          - Requires Kubernetes 1.30 or later
       links:
-        - name: "Vault release notes"
-          url: https://github.com/hashicorp/vault-helm/releases/tag/v0.35.0
+        - name: "Secrets Store CSI Driver release notes"
+          url: https://github.com/kubernetes-sigs/secrets-store-csi-driver/releases/tag/v1.6.2
