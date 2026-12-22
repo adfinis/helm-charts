@@ -78,7 +78,7 @@ chartmuseum:
   # -- Chart
   chart: chartmuseum
   # -- [chartmuseum Helm chart](https://github.com/chartmuseum/charts/tree/main/src/chartmuseum)
-  targetRevision: "3.10.4"
+  targetRevision: "3.10.5"
   # -- Helm values
   # @default -- [upstream values](https://github.com/chartmuseum/charts/blob/main/src/chartmuseum/values.yaml)
   values: {}
