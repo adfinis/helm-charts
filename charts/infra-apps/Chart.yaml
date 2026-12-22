@@ -2,7 +2,7 @@ apiVersion: v2
 name: infra-apps
 description: Argo CD app-of-apps config for infrastructure components
 type: application
-version: 0.287.0
+version: 0.288.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/infra-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -15,14 +15,12 @@ dependencies:
     version: 0.9.1
     repository: https://charts.adfinis.com
 annotations:
-  artifacthub.io/containsSecurityUpdates: "true"
+  artifacthub.io/containsSecurityUpdates: "false"
   artifacthub.io/changes: |
-    - kind: security
+    - kind: changed
       description: |
-        Updated cert-manager chart from v1.21.2 to v1.21.3, including:
-          - Removed trust in compromised eMudhra intermediates (CVE-2026-111943)
-          - Prevented the controller from copying private keys from Secrets the Certificate does not own
-          - Fixed repeated ACME renewals caused by stale renewal windows
+        Updated cert-manager-issuers chart from 0.3.0 to 0.3.1, including:
+          - Updated the common chart dependency to 0.0.8
       links:
-        - name: "Release notes"
-          url: https://github.com/cert-manager/cert-manager/releases/tag/v1.21.3
+        - name: "Dependency update"
+          url: https://github.com/adfinis/helm-charts/pull/2064
