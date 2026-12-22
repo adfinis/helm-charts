@@ -2,7 +2,7 @@ apiVersion: v2
 name: security-apps
 description: Argo CD app-of-apps config for security applications
 type: application
-version: 0.145.0
+version: 0.146.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/security-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -19,10 +19,9 @@ annotations:
   artifacthub.io/changes: |
     - kind: security
       description: |
-        Updated Dex chart from 0.25.2 to 0.26.0, including:
-          - Updated Dex to v2.46.0
-          - Enforced allowed connectors during token exchange (GHSA-7qjx-gp9h-65qj)
-          - Added opt-in OAuth2 client credentials support
+        Updated Vault chart from 0.34.1 to 0.35.0, including:
+          - Updated Vault to v2.2.2 and vault-k8s and vault-csi-provider to v1.8.0
+          - Explicit deny rules now match request paths case-insensitively
       links:
-        - name: "Dex release notes"
-          url: https://github.com/dexidp/dex/releases/tag/v2.46.0
+        - name: "Vault release notes"
+          url: https://github.com/hashicorp/vault-helm/releases/tag/v0.35.0
