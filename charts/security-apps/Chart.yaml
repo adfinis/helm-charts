@@ -2,7 +2,7 @@ apiVersion: v2
 name: security-apps
 description: Argo CD app-of-apps config for security applications
 type: application
-version: 0.149.0
+version: 0.150.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/security-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -15,14 +15,15 @@ dependencies:
     version: 0.9.1
     repository: https://charts.adfinis.com
 annotations:
-  artifacthub.io/containsSecurityUpdates: "false"
+  artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/changes: |
-    - kind: changed
+    - kind: security
       description: |
-        Updated StackRox Central and Secured Cluster charts from 400.11.4 to 500.0.0, including:
-          - Updated StackRox to 5.0.0
-          - Removed the legacy scanner. Use Scanner V4 and remove legacy scanner values
-          - Enabled virtual machine scanning by default
+        Updated OAuth2 Proxy chart from 10.7.0 to 10.7.4, including:
+          - Updated OAuth2 Proxy to 7.15.6
+          - Fixed Entra ID tenant detection for national clouds and preserved query parameters on redirects
+          - Applied security fixes including CVE-2026-111943, CVE-2026-116585 and CVE-2026-116586
+          - Applied global.imageRegistry to the wait-for-redis init container
       links:
-        - name: "StackRox Central and Secured Cluster release notes"
-          url: https://github.com/stackrox/stackrox/releases/tag/5.0.0
+        - name: "OAuth2 Proxy release notes"
+          url: https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.15.6
