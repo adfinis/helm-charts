@@ -2,7 +2,7 @@ apiVersion: v2
 name: infra-apps
 description: Argo CD app-of-apps config for infrastructure components
 type: application
-version: 0.288.0
+version: 0.289.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/infra-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -15,12 +15,17 @@ dependencies:
     version: 0.9.1
     repository: https://charts.adfinis.com
 annotations:
-  artifacthub.io/containsSecurityUpdates: "false"
+  artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/changes: |
-    - kind: changed
+    - kind: security
       description: |
-        Updated cert-manager-issuers chart from 0.3.0 to 0.3.1, including:
-          - Updated the common chart dependency to 0.0.8
+        Updated Argo CD chart from 10.11.6 to 10.20.2, including:
+          - Updated Argo CD from v3.5.6 to v3.6.3
+          - Fixed unauthorized repository overwrites (GHSA-mfgm-4p7x-3ccr) and unauthenticated API crashes (GHSA-w7rw-fg89-2cjf)
+          - Helm release names must now be valid literal names. Template expressions fail manifest generation (GHSA-v2hj-322q-6cg4)
+          - Added namespace filtering for metrics ingress in NetworkPolicies
       links:
-        - name: "Dependency update"
-          url: https://github.com/adfinis/helm-charts/pull/2064
+        - name: "Security fixes and upgrade notes"
+          url: https://github.com/argoproj/argo-cd/releases/tag/v3.6.3
+        - name: "Chart changes"
+          url: https://github.com/argoproj/argo-helm/compare/argo-cd-10.11.6...argo-cd-10.20.2
