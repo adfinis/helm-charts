@@ -2,7 +2,7 @@ apiVersion: v2
 name: infra-apps
 description: Argo CD app-of-apps config for infrastructure components
 type: application
-version: 0.289.0
+version: 0.290.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/infra-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -15,17 +15,15 @@ dependencies:
     version: 0.9.1
     repository: https://charts.adfinis.com
 annotations:
-  artifacthub.io/containsSecurityUpdates: "true"
+  artifacthub.io/containsSecurityUpdates: "false"
   artifacthub.io/changes: |
-    - kind: security
+    - kind: changed
       description: |
-        Updated Argo CD chart from 10.11.6 to 10.20.2, including:
-          - Updated Argo CD from v3.5.6 to v3.6.3
-          - Fixed unauthorized repository overwrites (GHSA-mfgm-4p7x-3ccr) and unauthenticated API crashes (GHSA-w7rw-fg89-2cjf)
-          - Helm release names must now be valid literal names. Template expressions fail manifest generation (GHSA-v2hj-322q-6cg4)
-          - Added namespace filtering for metrics ingress in NetworkPolicies
+        Updated kube-prometheus-stack chart from 91.8.2 to 94.3.0, including:
+          - Updated Prometheus Operator from v0.94.1 to v0.95.2
+          - Update the Prometheus Operator CRDs before upgrading
+          - Chart-managed workloads now select Linux nodes by default and restart on upgrade
+          - Disabled automatic service account token mounts for Alertmanager, Thanos Ruler and the standalone admission webhook
       links:
-        - name: "Security fixes and upgrade notes"
-          url: https://github.com/argoproj/argo-cd/releases/tag/v3.6.3
-        - name: "Chart changes"
-          url: https://github.com/argoproj/argo-helm/compare/argo-cd-10.11.6...argo-cd-10.20.2
+        - name: "Upgrade guide"
+          url: https://github.com/prometheus-community/helm-charts/blob/kube-prometheus-stack-94.3.0/charts/kube-prometheus-stack/UPGRADE.md
