@@ -19347,6 +19347,45 @@ entries:
       artifacthub.io/changes: |
         - kind: changed
           description: |
+            Updated Loki chart from 18.13.7 to 21.6.4, including:
+              - Loki application update from 3.7.8 to 3.7.11
+              - Removed the deprecated MinIO subchart; provision object storage separately
+              - Rejected unknown top-level Helm values
+              - Separated labels and annotations for primary and headless Services
+              - Added rollout-operator downscale options to ingester zones
+              - Updated rollout-operator to 0.56.0
+          links:
+            - name: "Loki chart 21.6.4 release notes"
+              url: https://github.com/grafana-community/helm-charts/releases/tag/loki-21.6.4
+            - name: "Loki chart 20.0.0 breaking changes"
+              url: https://github.com/grafana-community/helm-charts/releases/tag/loki-20.0.0
+            - name: "Chart changes from 18.13.7 to 21.6.4"
+              url: https://github.com/grafana-community/helm-charts/compare/loki-18.13.7...loki-21.6.4
+      artifacthub.io/containsSecurityUpdates: "false"
+    apiVersion: v2
+    created: "2026-12-22T12:56:20.666704143Z"
+    dependencies:
+    - name: argoconfig
+      repository: https://charts.adfinis.com
+      version: 0.9.1
+    description: Argo CD app-of-apps config for logging applications
+    digest: 0bd45738a1432f96d86bc0b1c0b427637abe1ea150ec83c165290bd130f8c6ec
+    home: https://github.com/adfinis/helm-charts/tree/main/charts/logging-apps
+    maintainers:
+    - email: support@adfinis.com
+      name: adfinis
+      url: https://adfinis.com
+    name: logging-apps
+    sources:
+    - https://github.com/adfinis/helm-charts
+    type: application
+    urls:
+    - https://github.com/adfinis/helm-charts/releases/download/logging-apps-0.56.0/logging-apps-0.56.0.tgz
+    version: 0.56.0
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
+          description: |
             Updated Fluent Bit chart from 0.58.1 to 0.58.2, including:
               - Fluent Bit application update from 5.1.1 to 5.1.2
               - Stopped Azure Kusto output from logging federated and access tokens
@@ -39818,4 +39857,4 @@ entries:
     urls:
     - https://github.com/adfinis-sygroup/helm-charts/releases/download/vault-monitoring-0.1.0/vault-monitoring-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-10T15:06:38.628735888Z"
+generated: "2026-12-22T12:56:20.667974569Z"
