@@ -2,7 +2,7 @@ apiVersion: v2
 name: misc-apps
 description: Argo CD app-of-apps config for miscellaneous small tools
 type: application
-version: 0.88.0
+version: 0.89.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/misc-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -15,14 +15,15 @@ dependencies:
     version: 0.9.1
     repository: https://charts.adfinis.com
 annotations:
-  artifacthub.io/containsSecurityUpdates: "false"
+  artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/changes: |
-    - kind: changed
+    - kind: security
       description: |
-        Updated KEDA chart from 2.21.0 to 2.21.1, including:
-          - Updated KEDA to 2.21.1
-          - Limited HPA management to autoscalers owned by the ScaledObject
-          - Skipped unchanged streamed metric specifications
+        Updated Reloader chart from 2.2.18 to 2.2.21, including:
+          - Updated Reloader from v1.4.22 to v1.4.25
+          - Updated Go to 1.26.10 to distrust compromised eMudhra intermediates (CVE-2026-111943)
+          - Isolated profiling handlers from the metrics port
+          - Prevented reloadOnCreate from triggering on initial discovery in scoped mode
       links:
-        - name: "KEDA release notes"
-          url: https://github.com/kedacore/keda/releases/tag/v2.21.1
+        - name: "Reloader changes"
+          url: https://github.com/stakater/Reloader/compare/chart-v2.2.18...chart-v2.2.21
