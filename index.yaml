@@ -5,6 +5,43 @@ entries:
       artifacthub.io/changes: |
         - kind: changed
           description: |
+            Updated Argo Rollouts chart from 2.43.2 to 2.43.12, including:
+              - Argo Rollouts application update from v1.10.0 to v1.10.2
+              - Fixed CVE-2026-111943 involving eMudhra private keys
+              - Preserved maxUnavailable set to zero in PodDisruptionBudgets
+              - Added RBAC for EKS Auto Mode TargetGroupBindings
+              - Added configurable dashboard liveness and readiness probes
+              - Fixed namespaceOverride handling in ServiceMonitor resources
+          links:
+            - name: "Argo Rollouts v1.10.2 release notes"
+              url: https://github.com/argoproj/argo-rollouts/releases/tag/v1.10.2
+            - name: "Chart changes from 2.43.2 to 2.43.12"
+              url: https://github.com/argoproj/argo-helm/compare/argo-rollouts-2.43.2...argo-rollouts-2.43.12
+      artifacthub.io/containsSecurityUpdates: "true"
+    apiVersion: v2
+    created: "2026-12-22T12:59:27.811006336Z"
+    dependencies:
+    - name: argoconfig
+      repository: https://charts.adfinis.com
+      version: 0.9.1
+    description: Argo CD app-of-apps config for various argo project components
+    digest: b774d24c2b6c0f327d4447d7e1d35e66a52c8b69035ecf7e9f451b36008d0357
+    home: https://github.com/adfinis/helm-charts/tree/main/charts/argo-apps
+    maintainers:
+    - email: support@adfinis.com
+      name: adfinis
+      url: https://adfinis.com
+    name: argo-apps
+    sources:
+    - https://github.com/adfinis/helm-charts
+    type: application
+    urls:
+    - https://github.com/adfinis/helm-charts/releases/download/argo-apps-0.34.0/argo-apps-0.34.0.tgz
+    version: 0.34.0
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
+          description: |
             Updated Argo Rollouts chart from 2.42.0 to 2.43.2, including:
               - Argo Rollouts application update from v1.9.1 to v1.10.0
               - Fixed desired replica synchronization during aborted scale-downs
@@ -39857,4 +39894,4 @@ entries:
     urls:
     - https://github.com/adfinis-sygroup/helm-charts/releases/download/vault-monitoring-0.1.0/vault-monitoring-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-22T12:56:20.667974569Z"
+generated: "2026-12-22T12:59:27.815033826Z"
