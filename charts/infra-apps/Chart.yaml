@@ -2,7 +2,7 @@ apiVersion: v2
 name: infra-apps
 description: Argo CD app-of-apps config for infrastructure components
 type: application
-version: 0.290.0
+version: 0.291.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/infra-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -19,11 +19,11 @@ annotations:
   artifacthub.io/changes: |
     - kind: changed
       description: |
-        Updated kube-prometheus-stack chart from 91.8.2 to 94.3.0, including:
-          - Updated Prometheus Operator from v0.94.1 to v0.95.2
-          - Update the Prometheus Operator CRDs before upgrading
-          - Chart-managed workloads now select Linux nodes by default and restart on upgrade
-          - Disabled automatic service account token mounts for Alertmanager, Thanos Ruler and the standalone admission webhook
+        Updated Velero chart from 12.2.0 to 12.2.5, including:
+          - Kept Velero at 1.18.2
+          - Fixed nodeAgent lifecycle handling
+          - Added caCertRef support for BackupStorageLocation
+          - Allowed restoreResourcePriorities to be supplied as an array
       links:
-        - name: "Upgrade guide"
-          url: https://github.com/prometheus-community/helm-charts/blob/kube-prometheus-stack-94.3.0/charts/kube-prometheus-stack/UPGRADE.md
+        - name: "Chart changes"
+          url: https://github.com/vmware-tanzu/helm-charts/compare/velero-12.2.0...velero-12.2.5
