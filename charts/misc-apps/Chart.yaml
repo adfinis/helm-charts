@@ -2,7 +2,7 @@ apiVersion: v2
 name: misc-apps
 description: Argo CD app-of-apps config for miscellaneous small tools
 type: application
-version: 0.84.0
+version: 0.85.0
 home: https://github.com/adfinis/helm-charts/tree/main/charts/misc-apps
 sources:
   - https://github.com/adfinis/helm-charts
@@ -19,19 +19,10 @@ annotations:
   artifacthub.io/changes: |
     - kind: changed
       description: |
-        Updated Reloader chart from 2.2.16 to 2.2.18, including:
-          - Reloader application update from v1.4.21 to v1.4.22
-          - Added configurable leader election timings
-          - Moved lease RBAC to the metadata reader role when high availability is enabled
-          - Rejected non-positive pause-period durations
-          - Cleaned up leftover leader election leases
-          - Added templating support to image fields
+        Updated MetalLB chart from 0.16.1 to 0.16.2, including:
+          - Updated MetalLB to v0.16.2
+          - Added preferred node selectors for L2 advertisements and AS-path prepending for BGP
+          - The chart now rejects FRR-K8s configurations with the speaker disabled
       links:
-        - name: "Reloader chart 2.2.17 release notes"
-          url: https://github.com/stakater/Reloader/releases/tag/chart-v2.2.17
-        - name: "Reloader chart 2.2.18 release notes"
-          url: https://github.com/stakater/Reloader/releases/tag/chart-v2.2.18
-        - name: "Reloader v1.4.22 release notes"
-          url: https://github.com/stakater/Reloader/releases/tag/v1.4.22
-        - name: "Chart changes from 2.2.16 to 2.2.18"
-          url: https://github.com/stakater/Reloader/compare/chart-v2.2.16...chart-v2.2.18
+        - name: "MetalLB release notes"
+          url: https://github.com/metallb/metallb/releases/tag/v0.16.2
